@@ -21,12 +21,15 @@ class Trie {
 
 function findWords(board: string[][], words: string[]): string[] {
 	const root = new Trie()
+
 	for (const word of words) {
 		root.add(word)
 	}
 	const answer = new Set<string>()
 
 	const search = (row: number, col: number, trie: Trie | null) => {
+		// dont return
+		// for example: search oat, oath
 		if (trie.isWord) {
 			answer.add(trie.word)
 		}
@@ -49,7 +52,7 @@ function findWords(board: string[][], words: string[]): string[] {
 	for (let row = 0; row < board.length; row++) {
 		for (let col = 0; col < board[0].length; col++) {
 			if (root.find(board[row][col])) {
-				const foundWord = search(row, col, root)
+				search(row, col, root)
 
 			}
 		}
