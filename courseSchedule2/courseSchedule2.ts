@@ -1,43 +1,31 @@
 function findOrder(numCourses: number, prerequisites: number[][]): number[] {
-
-	const graph: Map<number, Set<number>> = new Map()
-	const degree: Map<number, number> = new Map
+	const edges = new Map<number, number>()
+	const deps = new Map<number, Array<number>>()
 	for (let i = 0; i < numCourses; i++) {
-		degree.set(i, 0)
+		deps.set(i, [])
+		edges.set(i, 0)
 	}
-
-	for (const course of prerequisites) {
-		const [c, r] = course
-		if (!graph.has(c)) {
-			graph.set(c, new Set())
-		}
-		graph.get(c)!.add(r)
-		degree.set(c, degree.get(c)! + 1)
+	for (const pre of prerequisites) {
+		edges.set(pre[0], edges.get(pre[0])! + 1)
+		deps.get(pre[1])!.push(pre[0])
 	}
-	const stack: number[] = [];
-	[...degree.entries()].forEach(v => {
-		const [c, count] = v
-		if (count == 0) {
-			stack.push(c)
-		}
-	})
-	const result = []
+	const stack: number[] = []
+	const answer: number[] = []
+	for (const [key, val] of edges) {
+		if (val === 0) stack.push(key)
+	}
 	while (stack.length > 0) {
-		const cur = stack.shift()!;
-		result.push(cur);
-		[...graph.entries()].forEach(v => {
-			const [k, r] = v
-			if (r.has(cur)) {
-				r.delete(cur)
-				degree.set(k, degree.get(k)! - 1)
-				if (degree.get(k) === 0) {
-					stack.push(k)
-				}
+		const pre = stack.shift()!
+		answer.push(pre)
+		for (const val of deps.get(pre)!) {
+			edges.set(val, edges.get(val)! - 1)
+			if (edges.get(val)! == 0) {
+				stack.push(val)
 			}
-		})
+		}
 	}
-	if (result.length < numCourses) {
-		return []
+	for (const val of edges.values()!) {
+		if (val > 0) return []
 	}
-	return result
-};
+	return answer
+}; 
