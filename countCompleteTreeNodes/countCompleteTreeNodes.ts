@@ -15,14 +15,15 @@ import { TreeNode } from '../types.ts'
  * }
  */
 
-// calculate and compare left deepth and right depth 
-// 1  as it is a complete tree, the difference between left and right depth is 1 the max
+// Calculate and compare the leftmost and rightmost depths.
+// 1. Since this is a complete tree, the depths can differ by at most one.
+//    If they are equal, the tree is perfect and contains 2^n - 1 nodes.
 //           1
 //        2      3
-//      4  5  
-// 2 if they are not equal, count left and rigth respectively
-//   and because they are children are aslo complete tree
-//    they will only traverse  one child, the others are complete tree,costing log(n)    
+//      4  5    6
+// 2. If the depths differ, count the left and right subtrees recursively.
+//    Since both children are also complete trees, only one child needs further
+//    recursion at each step; the other subtree can be counted in O(log n) time.
 function countNodes(root: TreeNode | null): number {
 	if (root == null) return 0
 	let left = root
