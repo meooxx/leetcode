@@ -18,10 +18,18 @@ function countDigitOne(n: number): number {
 	let x = 1
 	let answer = 0
 	let cur = n
-	// 111 
-	// only counts 1 at x's position, x in, 1, 10, 100, 1000,...
-	// 110 - 111    x = 10, 111%10  + 1    
-	//  10 - 19      111//10 * 10
+	// 2[cur]34 
+	// only counts 1 at cur's position, cur in, 1, 10, 100, 1000,...
+	// case1: 2[2]34如果 cur > 1, curr can be 1, 2,3,4,5,6...
+	// 		but only 1 contributes to total(only count cur's position)
+	//    even cur >1. then counts + 100 == 2100-2199
+	// case2: 2[1]34 cur == 1,  
+	//    1xx([1]00, [1]01, [1]02, [1]03,...[1]34) but only counts 1 at cur postion 
+	// 		counts += 2100 -2134 == 2134%100 + 1
+	// case3: 2[0]34 cur == 0,  counts + 0 
+	// continuously sum up blow range:
+	// 1[1]00 - 1[1]99      
+	//  [1]00 -     99
 	while (cur > 0) {
 		const digits = cur % 10
 		cur = Math.trunc(cur / 10)
