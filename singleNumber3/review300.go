@@ -6,7 +6,7 @@ func singleNumber(nums []int) []int {
 		mask ^= nums[i]
 	}
 
-	// we got a least one bit mast
+	// we got a least one bit mask
 	//   11     10
 	// ~(10)   ~(1)   ~(n-1)
 	//   01   ..10
