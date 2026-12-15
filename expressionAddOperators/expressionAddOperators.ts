@@ -1,3 +1,17 @@
+
+// '123'
+
+// 1 + next(23)
+// 1 -  next(23)
+// 1 * next(23)
+// keep track of pre num and sum
+// when it is *, we can do sum - pre + pre*n
+// 1+2 (*) 3
+// curr sum 3, pre 2,   !!
+// 3-2 + 2*3 == 1+ 2*3  
+
+
+
 function addOperators(num: string, target: number): string[] {
 	const answer: string[] = []
 	const next = (sum: number, pre: number, start: number, path: string[]) => {
