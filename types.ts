@@ -102,4 +102,9 @@ export class _Node {
 		this.next = (next === undefined ? null : next)
 
 	}
-}                                                                
+}
+
+export abstract class Iterator {
+	abstract hasNext(): boolean
+	abstract next(): number
+}                         
